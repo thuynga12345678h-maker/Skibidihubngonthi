@@ -1,0 +1,96 @@
+--// LOADER BY bruhmanhihi123 (PERCENT VERSION)
+
+local ScreenGui = Instance.new("ScreenGui")
+local Main = Instance.new("Frame")
+local UICorner = Instance.new("UICorner")
+local Stroke = Instance.new("UIStroke")
+local Avatar = Instance.new("ImageLabel")
+local Title = Instance.new("TextLabel")
+local Sub = Instance.new("TextLabel")
+local Percent = Instance.new("TextLabel")
+local BarBG = Instance.new("Frame")
+local Bar = Instance.new("Frame")
+local BarCorner = Instance.new("UICorner")
+
+ScreenGui.Parent = game.CoreGui
+ScreenGui.IgnoreGuiInset = true
+
+Main.Parent = ScreenGui
+Main.Size = UDim2.new(0, 350, 0, 130)
+Main.Position = UDim2.new(0.5, -175, 0.5, -65)
+Main.BackgroundColor3 = Color3.fromRGB(15,15,15)
+
+UICorner.Parent = Main
+UICorner.CornerRadius = UDim.new(0,12)
+
+Stroke.Parent = Main
+Stroke.Color = Color3.fromRGB(170,0,255)
+Stroke.Thickness = 2
+
+Avatar.Parent = Main
+Avatar.Size = UDim2.new(0,60,0,60)
+Avatar.Position = UDim2.new(0,15,0.5,-35)
+Avatar.BackgroundTransparency = 1
+Avatar.Image =
+"https://www.roblox.com/headshot-thumbnail/image?userId="
+..game.Players.LocalPlayer.UserId..
+"&width=420&height=420&format=png"
+
+Title.Parent = Main
+Title.BackgroundTransparency = 1
+Title.Position = UDim2.new(0,85,0,20)
+Title.Size = UDim2.new(1,-90,0,25)
+Title.Font = Enum.Font.GothamBold
+Title.Text = "TIKTOK:bruhmanhihi123"
+Title.TextColor3 = Color3.new(1,1,1)
+Title.TextSize = 18
+Title.TextXAlignment = Enum.TextXAlignment.Left
+
+Sub.Parent = Main
+Sub.BackgroundTransparency = 1
+Sub.Position = UDim2.new(0,85,0,45)
+Sub.Size = UDim2.new(1,-90,0,20)
+Sub.Font = Enum.Font.Gotham
+Sub.Text = "Loading script..."
+Sub.TextColor3 = Color3.fromRGB(180,180,180)
+Sub.TextSize = 14
+Sub.TextXAlignment = Enum.TextXAlignment.Left
+
+Percent.Parent = Main
+Percent.BackgroundTransparency = 1
+Percent.Position = UDim2.new(0.5,-50,0.65,0)
+Percent.Size = UDim2.new(0,100,0,20)
+Percent.Font = Enum.Font.GothamBold
+Percent.Text = "0%"
+Percent.TextColor3 = Color3.fromRGB(170,0,255)
+Percent.TextSize = 16
+
+BarBG.Parent = Main
+BarBG.Size = UDim2.new(0.7,0,0,10)
+BarBG.Position = UDim2.new(0.25,0,0.8,0)
+BarBG.BackgroundColor3 = Color3.fromRGB(40,40,40)
+
+Bar.Parent = BarBG
+Bar.Size = UDim2.new(0,0,1,0)
+Bar.BackgroundColor3 = Color3.fromRGB(170,0,255)
+
+BarCorner.Parent = Bar
+BarCorner.CornerRadius = UDim.new(1,0)
+
+UICorner:Clone().Parent = BarBG
+
+-- animation
+for i = 1,100 do
+Bar.Size = UDim2.new(i/100,0,1,0)
+Percent.Text = i.."%"
+task.wait(0.02)
+end
+
+Sub.Text = "Loading complete!"
+
+task.wait(0.5)
+
+ScreenGui:Destroy()
+
+-- LOAD MIQU HUB (PASTEFY)
+loadstring(game:HttpGet("https://pastefy.app/I1r4xKju/raw"))()
